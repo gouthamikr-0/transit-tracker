@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0f62fe;
+  --color-primary-hover: #0043ce;
+  --color-secondary-container: #e8f0fe;
+  --color-on-secondary-container: #0043ce;
+  --color-success: #111b15;
+  --color-success-bright: #24a148;
+  --color-error: #da1e28;
+  --color-background: #f4f6fa;
+  --color-on-background: #161616;
+  --color-on-surface: #161616;
+  --color-on-surface-variant: #525252;
+  --color-outline: #8d8d8d;
+  --color-outline-variant: #e0e0e0;
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-surface-high: #f4f6fa;
+  --color-surface-highest: #e0e0e0;
+  --color-primary-container: #d0e1fd;
+  --color-on-primary-container: #002d9c;
+
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-headline: "Poppins", "Inter", sans-serif;
+}
+
+/* Custom scrollbar hides */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Base custom interactive micro animations */
+.transit-card {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.transit-card:active {
+  transform: scale(0.985);
+}
+
+/* Custom glassmorphism classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.glass-panel-dark {
+  background: rgba(15, 20, 30, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Custom fade animation */
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animated radar pulse for real-time tracking */
+@keyframes radar-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.radar-ring {
+  animation: radar-pulse 3s infinite cubic-bezier(0.25, 0, 0, 1);
+}
+
